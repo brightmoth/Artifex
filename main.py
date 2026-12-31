@@ -1,4 +1,5 @@
 # Imports
+from pathlib import Path
 
 # Variables
 
@@ -10,6 +11,14 @@ options = [
 
 painting_prog = True
 
+def print_paintings():
+    # Replace "Pictures Vault" with your directory name
+    paintings_dir = Path("Pictures Vault")
+
+    # List all top-level folders (paintings)
+    for painting in paintings_dir.iterdir():
+        if painting.is_dir():
+            print(painting.name)
 
 
 # Code
@@ -22,7 +31,7 @@ while painting_prog == True:
     print(option)
 
     if option == "1":
-        print("works")
+        print_paintings()
     elif option == "2":
         print("works")
     elif option == "3":
