@@ -1,174 +1,167 @@
-GIRL WITH A PEARL EARRING — ARTWORK RESEARCH
-============================================
+Girl with a Pearl Earring
+=========================
 
-GIRL WITH A PEARL EARRING
+1. KEY IDENTIFICATION DETAILS
+
+Title: Girl with a Pearl Earring
+Artist: Johannes Vermeer (1632–1675)
+Date: Approximately 1665
+Place of creation: Probably Delft, Dutch Republic (present-day Netherlands); the exact place is not
+specified in the cited collection record.
+Art period: Dutch Golden Age
+Genre: Tronie — a study of an imagined figure or character, rather than a commissioned portrait of
+an identified person.
+Current location: Mauritshuis, The Hague, Netherlands
+Gallery: Room 15
+Inventory number: 670
+Dimensions: 44.5 cm high × 39 cm wide
+Medium: Oil paint
+Support: Canvas
+Signature: “IVMeer” (with the letters IVM joined in a ligature), in the upper-left area of the
+painting.
+
+2. SUBJECT, COMPOSITION AND TECHNIQUE
+
+The painting shows a young woman turning her head over her shoulder to look towards the viewer. She
+wears a blue-and-yellow turban, a yellow garment and a large, shining earring. The Mauritshuis
+explains that the work is a tronie, not a conventional portrait. The identity of the young woman is
+unknown, and research has not established whether she was a real person.
+Technique and visual characteristics:
+- Oil paint on canvas.
+- The face is modelled with very soft transitions and subtle changes in tone.
+- Vermeer used light to create highlights on the face, lips and earring.
+- The clothing is painted more schematically, with small touches of paint suggesting reflected
+  light.
+- The blue headscarf contains natural ultramarine, a costly pigment made from lapis lazuli.
+- The pearl is an illusion created with a few touches of white paint. The Mauritshuis notes that it
+  has no visible silver hook.
+- Vermeer worked from the background towards the foreground.
+Technical research discoveries:
+- The background was originally a green curtain. Scientific imaging revealed folds and colour
+  variations; the curtain has disappeared visually over time because of physical and chemical
+  changes in the translucent green paint.
+- Vermeer changed parts of the composition while painting, including the position of the ear, the
+  top of the headscarf and the back of the neck.
+- The painting contains underlayers and brushwork that are not visible in the finished image.
+- The Mauritshuis research team mapped the pigments and studied the painting using non-invasive
+  imaging techniques.
+
+3. HISTORY AND PROVENANCE
+
+The painting’s first approximately 200 years are not fully documented. Some early ownership links
+are marked as uncertain in the Mauritshuis provenance record.
+Ownership history recorded by the Mauritshuis:
+- Possibly Pieter Claesz van Ruijven, Delft, before 1674.
+- Possibly his widow, Maria de Knuijt, Delft, 1674–1681.
+- Possibly their daughter Magdalena van Ruijven and Jacob Dissius, Delft, 1681–1682.
+- Possibly Jacob Dissius (with his father Abraham Dissius), Delft, 1682–1695.
+- Dissius sale, Amsterdam, 16 May 1696. The exact lot identification is uncertain in the catalogue.
+- 1881: Sold at auction in The Hague. Arnoldus Andries des Tombe bought it for 2 guilders and 30
+  cents. It was in very poor condition and difficult to recognise.
+- 1881: Des Tombe lent the painting to the Mauritshuis.
+- 1882: The painting was treated by a restorer in Antwerp; an additional canvas was attached to the
+  reverse to support the original canvas.
+- 1902: Des Tombe died.
+- 1903: The painting entered the Mauritshuis collection through Des Tombe’s bequest of twelve
+  paintings. The signature “IVMeer” was revealed after restoration and helped confirm the
+  attribution to Vermeer.
+
+4. REVERSE SIDE, INSCRIPTIONS AND PHYSICAL CLUES
+
+The Mauritshuis collection page includes an image of the back of the painting. The museum’s
+conservation history documents an important structural change:
+- In 1882, an additional piece of canvas was glued to the back of the original canvas to provide
+  support. This procedure is called lining.
+- In the 1960s, the nineteenth-century lining was removed and the painting was lined again using a
+  wax-resin adhesive.
+- The reverse is therefore relevant to understanding the painting’s conservation and structural
+  history.
+Front-side signature:
+- The painting is signed “IVMeer” in the upper-left corner.
+- The signature uses a ligature joining the letters I, V and M. The cited Mauritshuis sources do not
+  provide a complete written transcription of every possible label, stamp or mark on the reverse.
+  The existence of a reverse-side image should not be treated as evidence for inscriptions that have
+  not been documented.
+
+5. CONDITION AND CONSERVATION
+
+Historical condition:
+- When Des Tombe bought the painting in 1881, it was extremely dirty and in very poor condition.
+- In 1882, it was lined with an additional piece of canvas to provide support.
+- It was treated at the Mauritshuis in 1915 and 1922. The 1915 treatment included cleaning,
+  regeneration and varnishing; the upper varnish layer was treated again in 1922.
+- By the 1960s, cracks had become more visible and earlier retouchings had changed colour.
+- In the 1960s, conservator J.C. Traas removed varnish and some retouchings, removed the nineteenth-
+  century lining, lined the canvas again with a wax-resin adhesive, retouched damage and applied a
+  tinted varnish.
+- In 1994, the painting underwent another conservation treatment. Yellowed varnish and discoloured
+  retouchings were carefully removed. Small losses were filled, damages were retouched and new
+  protective varnish layers were applied.
+- The 1994 treatment revealed details that had been obscured, including a small highlight at the
+  corner of the girl’s mouth.
+More recent scientific examination:
+- The “Girl in the Spotlight” project examined the painting in 2018 using modern non-invasive
+  imaging and analytical methods.
+- The research documented the original green curtain, changes made during the painting process,
+  pigments and the structure of the paint layers.
+- Researchers observed craquelure (a network of fine cracks) and slight cupping of the paint.
+- Some historical paint losses had been filled and retouched during the 1994 treatment and are not
+  obvious to the naked eye.
+- The green background has changed over time as translucent pigments physically and chemically
+  deteriorated.
+Care and conservation:
+- The canvas and paint layers should be kept in stable environmental conditions.
+- Changes in humidity and temperature can affect the canvas and paint layers.
+- Paintings with historic linings and multiple restoration campaigns require specialist monitoring.
+- Cleaning, varnish removal, retouching and structural repairs should only be carried out by trained
+  paintings conservators.
+- The Mauritshuis notes that modern conservation aims to respect the artist’s original materials and
+  use treatment materials that can be removed safely in the future where possible.
+
+6. QUICK REFERENCE
+
+Artist: Johannes Vermeer
+Title: Girl with a Pearl Earring
+Date: c. 1665
+Art period: Dutch Golden Age
+Medium: Oil paint
+Support: Canvas
+Dimensions: 44.5 × 39 cm
+Subject: An unidentified imaginary young woman (tronie)
+Current collection: Mauritshuis, The Hague
+Inventory number: 670
+Signature: IVMeer, upper left
+Provenance highlight: Bought by Arnoldus Andries des Tombe in 1881; bequeathed to the Mauritshuis in
+1903
+Reverse-side details: Lined with additional canvas in 1882; relined in the 1960s
+Condition/conservation: Documented cracks, paint losses, historical varnish and retouching; treated
+in 1882, 1915, 1922, the 1960s and 1994; scientifically examined in 2018
+
+7. SOURCES
+
+Mauritshuis, official collection record: https://www.mauritshuis.nl/en/our-
+collection/artworks/670-girl-with-a-pearl-earring Mauritshuis, conservation history — “How much is
+The Girl worth?”: https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-
+vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth
+Mauritshuis, “Closer to Vermeer and the Girl” — scientific examination:
+https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl
+Mauritshuis, “Vermeer Illuminated” — 1994 conservation treatment: https://www.mauritshuis.nl/en/our-
+collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/vermeer-
+illuminated Mauritshuis, research on craquelure and paint losses: https://www.mauritshuis.nl/en/our-
+collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/craquelure-
+cracks-girl-with-a-pearl-earring-vermeer
 ============================================================
 
-1.  KEY IDENTIFICATION DETAILS Title: Girl with a Pearl Earring Artist:
-    Johannes Vermeer (1632–1675) Date: Approximately 1665 Place of
-    creation: Probably Delft, Dutch Republic (present-day Netherlands);
-    the exact place is not specified in the cited collection record. Art
-    period: Dutch Golden Age Genre: Tronie — a study of an imagined
-    figure or character, rather than a commissioned portrait of an
-    identified person. Current location: Mauritshuis, The Hague,
-    Netherlands Gallery: Room 15 Inventory number: 670 Dimensions: 44.5
-    cm high × 39 cm wide Medium: Oil paint Support: Canvas Signature:
-    “IVMeer” (with the letters IVM joined in a ligature), in the
-    upper-left area of the painting.
-
-2.  SUBJECT, COMPOSITION AND TECHNIQUE The painting shows a young woman
-    turning her head over her shoulder to look towards the viewer. She
-    wears a blue-and-yellow turban, a yellow garment and a large,
-    shining earring.
-
-The Mauritshuis explains that the work is a tronie, not a conventional
-portrait. The identity of the young woman is unknown, and research has
-not established whether she was a real person.
-
-Technique and visual characteristics: - Oil paint on canvas. - The face
-is modelled with very soft transitions and subtle changes in tone. -
-Vermeer used light to create highlights on the face, lips and earring. -
-The clothing is painted more schematically, with small touches of paint
-suggesting reflected light. - The blue headscarf contains natural
-ultramarine, a costly pigment made from lapis lazuli. - The pearl is an
-illusion created with a few touches of white paint. The Mauritshuis
-notes that it has no visible silver hook. - Vermeer worked from the
-background towards the foreground.
-
-Technical research discoveries: - The background was originally a green
-curtain. Scientific imaging revealed folds and colour variations; the
-curtain has disappeared visually over time because of physical and
-chemical changes in the translucent green paint. - Vermeer changed parts
-of the composition while painting, including the position of the ear,
-the top of the headscarf and the back of the neck. - The painting
-contains underlayers and brushwork that are not visible in the finished
-image. - The Mauritshuis research team mapped the pigments and studied
-the painting using non-invasive imaging techniques.
-
-3.  HISTORY AND PROVENANCE The painting’s first approximately 200 years
-    are not fully documented. Some early ownership links are marked as
-    uncertain in the Mauritshuis provenance record.
-
-Ownership history recorded by the Mauritshuis: - Possibly Pieter Claesz
-van Ruijven, Delft, before 1674. - Possibly his widow, Maria de Knuijt,
-Delft, 1674–1681. - Possibly their daughter Magdalena van Ruijven and
-Jacob Dissius, Delft, 1681–1682. - Possibly Jacob Dissius (with his
-father Abraham Dissius), Delft, 1682–1695. - Dissius sale, Amsterdam, 16
-May 1696. The exact lot identification is uncertain in the catalogue. -
-1881: Sold at auction in The Hague. Arnoldus Andries des Tombe bought it
-for 2 guilders and 30 cents. It was in very poor condition and difficult
-to recognise. - 1881: Des Tombe lent the painting to the Mauritshuis. -
-1882: The painting was treated by a restorer in Antwerp; an additional
-canvas was attached to the reverse to support the original canvas. -
-1902: Des Tombe died. - 1903: The painting entered the Mauritshuis
-collection through Des Tombe’s bequest of twelve paintings.
-
-The signature “IVMeer” was revealed after restoration and helped confirm
-the attribution to Vermeer.
-
-4.  REVERSE SIDE, INSCRIPTIONS AND PHYSICAL CLUES The Mauritshuis
-    collection page includes an image of the back of the painting. The
-    museum’s conservation history documents an important structural
-    change:
-
--   In 1882, an additional piece of canvas was glued to the back of the
-    original canvas to provide support. This procedure is called lining.
--   In the 1960s, the nineteenth-century lining was removed and the
-    painting was lined again using a wax-resin adhesive.
--   The reverse is therefore relevant to understanding the painting’s
-    conservation and structural history.
-
-Front-side signature: - The painting is signed “IVMeer” in the
-upper-left corner. - The signature uses a ligature joining the letters
-I, V and M.
-
-The cited Mauritshuis sources do not provide a complete written
-transcription of every possible label, stamp or mark on the reverse. The
-existence of a reverse-side image should not be treated as evidence for
-inscriptions that have not been documented.
-
-5.  CONDITION AND CONSERVATION Historical condition:
-
--   When Des Tombe bought the painting in 1881, it was extremely dirty
-    and in very poor condition.
--   In 1882, it was lined with an additional piece of canvas to provide
-    support.
--   It was treated at the Mauritshuis in 1915 and 1922. The 1915
-    treatment included cleaning, regeneration and varnishing; the upper
-    varnish layer was treated again in 1922.
--   By the 1960s, cracks had become more visible and earlier retouchings
-    had changed colour.
--   In the 1960s, conservator J.C. Traas removed varnish and some
-    retouchings, removed the nineteenth-century lining, lined the canvas
-    again with a wax-resin adhesive, retouched damage and applied a
-    tinted varnish.
--   In 1994, the painting underwent another conservation treatment.
-    Yellowed varnish and discoloured retouchings were carefully removed.
-    Small losses were filled, damages were retouched and new protective
-    varnish layers were applied.
--   The 1994 treatment revealed details that had been obscured,
-    including a small highlight at the corner of the girl’s mouth.
-
-More recent scientific examination: - The “Girl in the Spotlight”
-project examined the painting in 2018 using modern non-invasive imaging
-and analytical methods. - The research documented the original green
-curtain, changes made during the painting process, pigments and the
-structure of the paint layers. - Researchers observed craquelure (a
-network of fine cracks) and slight cupping of the paint. - Some
-historical paint losses had been filled and retouched during the 1994
-treatment and are not obvious to the naked eye. - The green background
-has changed over time as translucent pigments physically and chemically
-deteriorated.
-
-Care and conservation: - The canvas and paint layers should be kept in
-stable environmental conditions. - Changes in humidity and temperature
-can affect the canvas and paint layers. - Paintings with historic
-linings and multiple restoration campaigns require specialist
-monitoring. - Cleaning, varnish removal, retouching and structural
-repairs should only be carried out by trained paintings conservators. -
-The Mauritshuis notes that modern conservation aims to respect the
-artist’s original materials and use treatment materials that can be
-removed safely in the future where possible.
-
-6.  QUICK REFERENCE Artist: Johannes Vermeer Title: Girl with a Pearl
-    Earring Date: c. 1665 Art period: Dutch Golden Age Medium: Oil paint
-    Support: Canvas Dimensions: 44.5 × 39 cm Subject: An unidentified
-    imaginary young woman (tronie) Current collection: Mauritshuis, The
-    Hague Inventory number: 670 Signature: IVMeer, upper left Provenance
-    highlight: Bought by Arnoldus Andries des Tombe in 1881; bequeathed
-    to the Mauritshuis in 1903 Reverse-side details: Lined with
-    additional canvas in 1882; relined in the 1960s
-    Condition/conservation: Documented cracks, paint losses, historical
-    varnish and retouching; treated in 1882, 1915, 1922, the 1960s and
-    1994; scientifically examined in 2018
-
-7.  SOURCES Mauritshuis, official collection record:
-    https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring
-    Mauritshuis, conservation history — “How much is The Girl worth?”:
-    https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/how-much-is-the-girl-with-a-pearl-earring-of-vermeer-worth
-    Mauritshuis, “Closer to Vermeer and the Girl” — scientific
-    examination:
-    https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl
-    Mauritshuis, “Vermeer Illuminated” — 1994 conservation treatment:
-    https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/vermeer-illuminated
-    Mauritshuis, research on craquelure and paint losses:
-    https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/craquelure-cracks-girl-with-a-pearl-earring-vermeer
+GENERAL RESEARCH NOTES
 
 ============================================================
-
-GENERAL
-RESEARCH NOTES
-============================================================ -
-Provenance is a history of ownership and custody. It may contain gaps or
-uncertain links. - A signature, label, stamp or repair is evidence to
-investigate, not proof of authenticity by itself. - The reverse of a
-painting may contain useful information, but do not invent or assume
-inscriptions. - “Good condition” and “undamaged” are not
-interchangeable. Old paintings can have documented cracks, losses,
-discolouration and repairs while remaining important, stable works. -
-Condition assessments should be based on current conservation
-documentation. A public collection page may not publish a complete
-condition report. - For actual treatment or care decisions, consult a
-qualified paintings conservator.
-
-END OF DOCUMENT
+- Provenance is a history of ownership and custody. It may contain gaps or uncertain links.
+- A signature, label, stamp or repair is evidence to investigate, not proof of authenticity by
+  itself.
+- The reverse of a painting may contain useful information, but do not invent or assume
+  inscriptions.
+- “Good condition” and “undamaged” are not interchangeable. Old paintings can have documented
+  cracks, losses, discolouration and repairs while remaining important, stable works.
+- Condition assessments should be based on current conservation documentation. A public collection
+  page may not publish a complete condition report.
+- For actual treatment or care decisions, consult a qualified paintings conservator. END OF DOCUMENT
