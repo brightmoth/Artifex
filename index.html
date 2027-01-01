@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3ec">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Artifex">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./Icons/artifix-icon-180.png">
+  <title>Artifex | Painting Vault</title>
+  <style>
+    :root {
+      --ink: #28231f;
+      --muted: #756d66;
+      --paper: #f7f3ec;
+      --card: #fffdf8;
+      --line: #ddd4c7;
+      --accent: #a74f36;
+      --accent-dark: #713525;
+      --gold: #c59b59;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: radial-gradient(circle at 85% 10%, rgba(197, 155, 89, .16), transparent 27rem), var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    button, input { font: inherit; }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 72px);
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 243, 236, .92);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .nav {
+      display: flex;
+      gap: 28px;
+      color: var(--muted);
+      font: .86rem Arial, sans-serif;
+    }
+
+    .nav span:first-child {
+      color: var(--accent-dark);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 7px;
+    }
+
+    .install-button {
+      display: none;
+      padding: 9px 14px;
+      color: white;
+      background: var(--accent-dark);
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font: 700 .76rem Arial, sans-serif;
+    }
+
+    .mobile-nav { display: none; }
+
+    main {
+      max-width: 1180px;
+      margin: auto;
+      padding: 54px clamp(20px, 5vw, 72px) 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 700 .72rem Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 720px;
+      font-size: clamp(2.4rem, 6vw, 4.7rem);
+      line-height: .98;
+      letter-spacing: -.04em;
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    .search {
+      position: relative;
+      width: min(100%, 390px);
+    }
+
+    .search input {
+      width: 100%;
+      height: 54px;
+      padding: 0 48px 0 18px;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      outline: none;
+      box-shadow: 0 8px 24px rgba(56, 42, 30, .06);
+    }
+
+    .search input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(167, 79, 54, .12);
+    }
+
+    .search-icon {
+      position: absolute;
+      top: 16px;
+      right: 17px;
+      color: var(--muted);
+    }
+
+    .collection-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .collection-head h2 { margin: 0; font-size: 1.35rem; }
+
+    .count {
+      color: var(--muted);
+      font: .82rem Arial, sans-serif;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 18px 45px rgba(56, 42, 30, .10);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 52px rgba(56, 42, 30, .15);
+    }
+
+    .card[hidden] { display: none; }
+
+    .art {
+      display: block;
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      background: #ded4c5;
+    }
+
+    .card:nth-child(1) .art { object-position: center 42%; }
+    .card:nth-child(2) .art { object-position: center 30%; }
+
+    .card-body { padding: 20px 22px 22px; }
+
+    .artist {
+      margin: 0 0 5px;
+      color: var(--accent);
+      font: 700 .72rem Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .card h3 { margin: 0; font-size: 1.35rem; }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 12px;
+      margin: 10px 0 18px;
+      color: var(--muted);
+      font: .78rem Arial, sans-serif;
+    }
+
+    .open {
+      width: 100%;
+      height: 42px;
+      color: white;
+      background: var(--accent-dark);
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      font: 700 .82rem Arial, sans-serif;
+      letter-spacing: .04em;
+    }
+
+    .open:hover { background: var(--accent); }
+
+    .empty {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 64px 20px;
+      color: var(--muted);
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+    }
+
+    dialog {
+      width: min(920px, calc(100% - 32px));
+      max-height: calc(100vh - 32px);
+      padding: 0;
+      overflow: auto;
+      color: var(--ink);
+      background: var(--card);
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 30px 90px rgba(20, 15, 12, .35);
+    }
+
+    dialog::backdrop {
+      background: rgba(30, 25, 21, .72);
+      backdrop-filter: blur(5px);
+    }
+
+    .detail {
+      display: grid;
+      grid-template-columns: 45% 55%;
+      min-height: 560px;
+    }
+
+    .detail-image {
+      width: 100%;
+      height: 100%;
+      min-height: 560px;
+      object-fit: cover;
+    }
+
+    .detail-content { position: relative; padding: 48px 44px; }
+
+    .close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.25rem;
+    }
+
+    .detail h2 {
+      margin: 8px 38px 8px 0;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1;
+    }
+
+    .detail-artist { color: var(--accent); font-weight: 700; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px 18px;
+      margin: 28px 0;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .facts div { font: .8rem/1.45 Arial, sans-serif; }
+
+    .facts strong {
+      display: block;
+      color: var(--muted);
+      font-size: .68rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .description { color: #514940; font-size: .98rem; line-height: 1.7; }
+    .description h3 { margin: 24px 0 8px; color: var(--ink); font-size: 1.05rem; }
+
+    footer {
+      margin-top: 50px;
+      padding-top: 22px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font: .76rem Arial, sans-serif;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .search { width: 100%; }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail { grid-template-columns: 1fr; }
+      .detail-image { height: 360px; min-height: 0; }
+    }
+
+    @media (max-width: 580px) {
+      body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+      .topbar {
+        height: 64px;
+        padding: 0 18px;
+      }
+
+      .brand { gap: 9px; font-size: 1.12rem; }
+      .brand img { width: 36px; height: 36px; }
+      .nav { display: none; }
+      .install-button.visible { display: block; }
+
+      main { padding: 34px 18px 44px; }
+      .hero { gap: 22px; margin-bottom: 26px; }
+      .eyebrow { margin-bottom: 8px; font-size: .68rem; }
+      h1 { font-size: clamp(2.35rem, 12vw, 3.1rem); line-height: 1.02; }
+      .subtitle { margin-top: 14px; font-size: .98rem; line-height: 1.55; }
+
+      .search input {
+        height: 52px;
+        padding-left: 16px;
+        font-size: 16px;
+      }
+
+      .search-icon { top: 15px; }
+      .collection-head { padding-top: 18px; margin-bottom: 14px; }
+      .collection-head h2 { font-size: 1.18rem; }
+      .count { font-size: .76rem; }
+
+      .gallery { grid-template-columns: 1fr; }
+      .card { border-radius: 14px; }
+      .art { height: auto; aspect-ratio: 4 / 3; }
+      .card-body { padding: 18px 18px 19px; }
+      .card h3 { font-size: 1.28rem; }
+      .meta { margin: 9px 0 16px; line-height: 1.35; }
+      .open { height: 46px; font-size: .86rem; }
+
+      dialog {
+        width: 100%;
+        max-width: none;
+        max-height: 92dvh;
+        margin: auto 0 0;
+        border-radius: 18px 18px 0 0;
+      }
+
+      .detail { min-height: 0; }
+      .detail-image {
+        height: 38dvh;
+        max-height: 330px;
+        min-height: 240px;
+        object-position: center;
+      }
+
+      .detail-content { padding: 30px 20px calc(28px + env(safe-area-inset-bottom)); }
+      .detail h2 { font-size: 2.15rem; }
+      .close {
+        position: fixed;
+        top: calc(8dvh + 12px);
+        right: 16px;
+        width: 42px;
+        height: 42px;
+        background: rgba(247, 243, 236, .94);
+        box-shadow: 0 6px 18px rgba(20, 15, 12, .16);
+      }
+
+      .facts { grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0; }
+      .description { font-size: .94rem; line-height: 1.62; }
+
+      .mobile-nav {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        height: calc(64px + env(safe-area-inset-bottom));
+        padding: 7px 12px env(safe-area-inset-bottom);
+        background: rgba(255, 253, 248, .96);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -8px 24px rgba(56, 42, 30, .08);
+        backdrop-filter: blur(14px);
+      }
+
+      .mobile-nav a,
+      .mobile-nav button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        background: transparent;
+        border: 0;
+        border-radius: 8px;
+        text-decoration: none;
+        font: 700 .72rem Arial, sans-serif;
+        letter-spacing: .02em;
+      }
+
+      .mobile-nav .active { color: var(--accent-dark); background: #f2e9dc; }
+
+      footer { margin-top: 36px; line-height: 1.5; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="Icons/artifix-icon-1024.png" alt="Artifex icon">
+      <span>ARTIFEX</span>
+    </div>
+    <nav class="nav" aria-label="Primary navigation">
+      <span>Painting vault</span><span>Search</span><span>About</span>
+    </nav>
+    <button class="install-button" id="install-app" type="button">Install app</button>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div>
+        <p class="eyebrow">Explore the collection</p>
+        <h1>Art, history and the stories behind the canvas.</h1>
+        <p class="subtitle">Browse a curated vault of famous paintings, with key identification details, context and conservation notes in one place.</p>
+      </div>
+      <label class="search">
+        <input id="search" type="search" placeholder="Search paintings..." aria-label="Search paintings">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+      </label>
+    </section>
+
+    <div class="collection-head" id="collection">
+      <h2>Painting collection</h2>
+      <span class="count" id="count">3 paintings</span>
+    </div>
+
+    <section class="gallery" id="gallery">
+      <article class="card" data-name="The Starry Night Vincent van Gogh">
+        <img class="art" src="Pictures Vault/The Starry Night/The Starry Night.jpeg" alt="The Starry Night by Vincent van Gogh">
+        <div class="card-body">
+          <p class="artist">Vincent van Gogh</p>
+          <h3>The Starry Night</h3>
+          <div class="meta"><span>1889</span><span>Post-Impressionism</span><span>Oil on canvas</span></div>
+          <button class="open" data-painting="starry">View painting details</button>
+        </div>
+      </article>
+
+      <article class="card" data-name="Mona Lisa Leonardo da Vinci La Gioconda">
+        <img class="art" src="Pictures Vault/Mona Lisa/Mona Lisa.webp" alt="Mona Lisa by Leonardo da Vinci">
+        <div class="card-body">
+          <p class="artist">Leonardo da Vinci</p>
+          <h3>Mona Lisa</h3>
+          <div class="meta"><span>c. 1503–1519</span><span>Italian Renaissance</span><span>Oil on wood</span></div>
+          <button class="open" data-painting="mona">View painting details</button>
+        </div>
+      </article>
+
+      <article class="card" data-name="Girl with a Pearl Earring Johannes Vermeer">
+        <img class="art" src="Pictures Vault/Girl with a Pearl Earring/Girl with a Pearl Earring.webp" alt="Girl with a Pearl Earring by Johannes Vermeer">
+        <div class="card-body">
+          <p class="artist">Johannes Vermeer</p>
+          <h3>Girl with a Pearl Earring</h3>
+          <div class="meta"><span>c. 1665</span><span>Dutch Golden Age</span><span>Oil on canvas</span></div>
+          <button class="open" data-painting="girl">View painting details</button>
+        </div>
+      </article>
+
+      <p class="empty" id="empty">No paintings match your search.</p>
+    </section>
+
+    <footer id="about">Artifex HTML concept preview · Based on the existing CLI, vault structure and painting research</footer>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="active" href="#top">Vault</a>
+    <button id="mobile-search" type="button">Search</button>
+    <a href="#about">About</a>
+  </nav>
+
+  <dialog id="details">
+    <div class="detail">
+      <img class="detail-image" id="detail-image" alt="">
+      <div class="detail-content">
+        <button class="close" id="close" aria-label="Close painting details">×</button>
+        <p class="eyebrow" id="detail-movement"></p>
+        <h2 id="detail-title"></h2>
+        <p class="detail-artist" id="detail-artist"></p>
+        <div class="facts" id="detail-facts"></div>
+        <div class="description" id="detail-description"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const paintings = {
+      starry: {
+        title: "The Starry Night", artist: "Vincent van Gogh", movement: "Post-Impressionism",
+        image: "Pictures Vault/The Starry Night/The Starry Night.jpeg",
+        facts: [["Date", "June 1889"], ["Medium", "Oil on canvas"], ["Dimensions", "73.7 × 92.1 cm"], ["Location", "MoMA, New York"]],
+        description: "<h3>About the work</h3><p>A dramatic night sky swirls above a quiet village. Van Gogh combined observation with imagination, using energetic brushstrokes and strong contrasts to communicate mood and movement.</p><h3>Quick reference</h3><p>Created in Saint-Rémy-de-Provence and acquired by MoMA in 1941.</p>"
+      },
+      mona: {
+        title: "Mona Lisa", artist: "Leonardo da Vinci", movement: "Italian Renaissance",
+        image: "Pictures Vault/Mona Lisa/Mona Lisa.webp",
+        facts: [["Date", "c. 1503–1519"], ["Medium", "Oil on poplar"], ["Dimensions", "79.4 × 53.4 cm"], ["Location", "Musée du Louvre"]],
+        description: "<h3>About the work</h3><p>Leonardo's portrait uses sfumato and thin translucent glazes to create soft transitions, subtle modelling and an atmospheric landscape.</p><h3>Quick reference</h3><p>The painting is displayed in the Salle des États, Room 711, and is protected in a climate-controlled case.</p>"
+      },
+      girl: {
+        title: "Girl with a Pearl Earring", artist: "Johannes Vermeer", movement: "Dutch Golden Age",
+        image: "Pictures Vault/Girl with a Pearl Earring/Girl with a Pearl Earring.webp",
+        facts: [["Date", "c. 1665"], ["Medium", "Oil on canvas"], ["Dimensions", "44.5 × 39 cm"], ["Location", "Mauritshuis, The Hague"]],
+        description: "<h3>About the work</h3><p>An unidentified young woman turns towards the viewer in a study of light, colour and character known as a tronie. The pearl is an illusion made with only a few touches of paint.</p><h3>Quick reference</h3><p>The painting entered the Mauritshuis through Arnoldus Andries des Tombe's bequest in 1903.</p>"
+      }
+    };
+
+    const dialog = document.getElementById("details");
+    const search = document.getElementById("search");
+    const cards = [...document.querySelectorAll(".card")];
+    const count = document.getElementById("count");
+    const empty = document.getElementById("empty");
+
+    function filterCards() {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const matches = card.dataset.name.toLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+      count.textContent = `${visible} painting${visible === 1 ? "" : "s"}`;
+      empty.style.display = visible ? "none" : "block";
+    }
+
+    function openPainting(key) {
+      const painting = paintings[key];
+      document.getElementById("detail-image").src = painting.image;
+      document.getElementById("detail-image").alt = painting.title;
+      document.getElementById("detail-movement").textContent = painting.movement;
+      document.getElementById("detail-title").textContent = painting.title;
+      document.getElementById("detail-artist").textContent = painting.artist;
+      document.getElementById("detail-facts").innerHTML = painting.facts
+        .map(([label, value]) => `<div><strong>${label}</strong>${value}</div>`).join("");
+      document.getElementById("detail-description").innerHTML = painting.description;
+      dialog.showModal();
+    }
+
+    search.addEventListener("input", filterCards);
+    document.getElementById("mobile-search").addEventListener("click", () => {
+      search.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.setTimeout(() => search.focus(), 250);
+    });
+    document.querySelectorAll(".open").forEach(button =>
+      button.addEventListener("click", () => openPainting(button.dataset.painting))
+    );
+    document.getElementById("close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    let installPrompt;
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      installPrompt = event;
+      document.getElementById("install-app").classList.add("visible");
+    });
+
+    document.getElementById("install-app").addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      document.getElementById("install-app").classList.remove("visible");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installPrompt = null;
+      document.getElementById("install-app").classList.remove("visible");
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
+</body>
+</html>
