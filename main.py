@@ -12,14 +12,19 @@ options = [
 painting_prog = True
 
 def print_paintings():
-    # Replace "Pictures Vault" with your directory name
     paintings_dir = Path("Pictures Vault")
 
-    # List all top-level folders (paintings)
+    # List all (paintings)
     for painting in paintings_dir.iterdir():
         if painting.is_dir():
             print(painting.name)
 
+def search_painting():
+    search_dir = Path("Pictures Vault")
+
+    # List all (paintings) // will save and print and compare to user input for name, currently will be based on exact spelling
+    for painting in paintings_dir.iterdir():
+        if painting.is_dir():
 
 # Code
 
@@ -33,7 +38,7 @@ while painting_prog == True:
     if option == "1":
         print_paintings()
     elif option == "2":
-        print("works")
+        search_painting()
     elif option == "3":
         print("works")
         painting_prog = False
