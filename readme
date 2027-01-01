@@ -20,3 +20,4 @@
 
 # This has yet to know weather it's to be a mobile app or PC
 - Support will for the moment (21:18 31-12-2026) be to focus on a cli version
+- Desision has been made to go with mobile app only, after asking and searching appears that Kivy App will be the best to use for the app

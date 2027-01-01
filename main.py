@@ -22,9 +22,12 @@ def print_paintings():
 def search_painting():
     search_dir = Path("Pictures Vault")
 
-    # List all (paintings) // will save and print and compare to user input for name, currently will be based on exact spelling
-    for painting in paintings_dir.iterdir():
+    # List all (paintings) // will save and compare to user input for name, currently will be based on exact spelling
+    for painting in search_dir.iterdir():
         if painting.is_dir():
+            print("Results found: ")
+    
+    painting_name = input("Enter the name of the painting: ")
 
 # Code
 
