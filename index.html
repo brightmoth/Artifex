@@ -481,40 +481,10 @@
 
     <div class="collection-head" id="collection">
       <h2>Painting collection</h2>
-      <span class="count" id="count">3 paintings</span>
+      <span class="count" id="count">Loading paintings…</span>
     </div>
 
     <section class="gallery" id="gallery">
-      <article class="card" data-name="The Starry Night Vincent van Gogh">
-        <img class="art" src="Pictures Vault/The Starry Night/The Starry Night.jpeg" alt="The Starry Night by Vincent van Gogh">
-        <div class="card-body">
-          <p class="artist">Vincent van Gogh</p>
-          <h3>The Starry Night</h3>
-          <div class="meta"><span>1889</span><span>Post-Impressionism</span><span>Oil on canvas</span></div>
-          <button class="open" data-painting="starry">View painting details</button>
-        </div>
-      </article>
-
-      <article class="card" data-name="Mona Lisa Leonardo da Vinci La Gioconda">
-        <img class="art" src="Pictures Vault/Mona Lisa/Mona Lisa.webp" alt="Mona Lisa by Leonardo da Vinci">
-        <div class="card-body">
-          <p class="artist">Leonardo da Vinci</p>
-          <h3>Mona Lisa</h3>
-          <div class="meta"><span>c. 1503–1519</span><span>Italian Renaissance</span><span>Oil on wood</span></div>
-          <button class="open" data-painting="mona">View painting details</button>
-        </div>
-      </article>
-
-      <article class="card" data-name="Girl with a Pearl Earring Johannes Vermeer">
-        <img class="art" src="Pictures Vault/Girl with a Pearl Earring/Girl with a Pearl Earring.webp" alt="Girl with a Pearl Earring by Johannes Vermeer">
-        <div class="card-body">
-          <p class="artist">Johannes Vermeer</p>
-          <h3>Girl with a Pearl Earring</h3>
-          <div class="meta"><span>c. 1665</span><span>Dutch Golden Age</span><span>Oil on canvas</span></div>
-          <button class="open" data-painting="girl">View painting details</button>
-        </div>
-      </article>
-
       <p class="empty" id="empty">No paintings match your search.</p>
     </section>
 
@@ -542,37 +512,17 @@
   </dialog>
 
   <script>
-    const paintings = {
-      starry: {
-        title: "The Starry Night", artist: "Vincent van Gogh", movement: "Post-Impressionism",
-        image: "Pictures Vault/The Starry Night/The Starry Night.jpeg",
-        facts: [["Date", "June 1889"], ["Medium", "Oil on canvas"], ["Dimensions", "73.7 × 92.1 cm"], ["Location", "MoMA, New York"]],
-        description: "<h3>About the work</h3><p>A dramatic night sky swirls above a quiet village. Van Gogh combined observation with imagination, using energetic brushstrokes and strong contrasts to communicate mood and movement.</p><h3>Quick reference</h3><p>Created in Saint-Rémy-de-Provence and acquired by MoMA in 1941.</p>"
-      },
-      mona: {
-        title: "Mona Lisa", artist: "Leonardo da Vinci", movement: "Italian Renaissance",
-        image: "Pictures Vault/Mona Lisa/Mona Lisa.webp",
-        facts: [["Date", "c. 1503–1519"], ["Medium", "Oil on poplar"], ["Dimensions", "79.4 × 53.4 cm"], ["Location", "Musée du Louvre"]],
-        description: "<h3>About the work</h3><p>Leonardo's portrait uses sfumato and thin translucent glazes to create soft transitions, subtle modelling and an atmospheric landscape.</p><h3>Quick reference</h3><p>The painting is displayed in the Salle des États, Room 711, and is protected in a climate-controlled case.</p>"
-      },
-      girl: {
-        title: "Girl with a Pearl Earring", artist: "Johannes Vermeer", movement: "Dutch Golden Age",
-        image: "Pictures Vault/Girl with a Pearl Earring/Girl with a Pearl Earring.webp",
-        facts: [["Date", "c. 1665"], ["Medium", "Oil on canvas"], ["Dimensions", "44.5 × 39 cm"], ["Location", "Mauritshuis, The Hague"]],
-        description: "<h3>About the work</h3><p>An unidentified young woman turns towards the viewer in a study of light, colour and character known as a tronie. The pearl is an illusion made with only a few touches of paint.</p><h3>Quick reference</h3><p>The painting entered the Mauritshuis through Arnoldus Andries des Tombe's bequest in 1903.</p>"
-      }
-    };
-
     const dialog = document.getElementById("details");
     const search = document.getElementById("search");
-    const cards = [...document.querySelectorAll(".card")];
     const count = document.getElementById("count");
     const empty = document.getElementById("empty");
+    const gallery = document.getElementById("gallery");
+    let paintings = [];
 
     function filterCards() {
       const query = search.value.trim().toLowerCase();
       let visible = 0;
-      cards.forEach(card => {
+      document.querySelectorAll(".card").forEach(card => {
         const matches = card.dataset.name.toLowerCase().includes(query);
         card.hidden = !matches;
         if (matches) visible++;
@@ -582,7 +532,8 @@
     }
 
     function openPainting(key) {
-      const painting = paintings[key];
+      const painting = paintings.find(item => item.key === key);
+      if (!painting) return;
       document.getElementById("detail-image").src = painting.image;
       document.getElementById("detail-image").alt = painting.title;
       document.getElementById("detail-movement").textContent = painting.movement;
@@ -594,14 +545,49 @@
       dialog.showModal();
     }
 
+    function renderGallery() {
+      paintings.forEach(painting => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.name = `${painting.title} ${painting.artist} ${painting.movement}`;
+        card.innerHTML = `
+          <img class="art" src="${painting.image}" alt="${painting.title} by ${painting.artist}" loading="lazy">
+          <div class="card-body">
+            <p class="artist">${painting.artist}</p>
+            <h3>${painting.title}</h3>
+            <div class="meta">${painting.facts.slice(0, 3).map(([, value]) => `<span>${value}</span>`).join("")}</div>
+            <button class="open" type="button" data-painting="${painting.key}">View painting details</button>
+          </div>`;
+        gallery.insertBefore(card, empty);
+      });
+      count.textContent = `${paintings.length} paintings`;
+      filterCards();
+    }
+
+    fetch("./paintings.json")
+      .then(response => {
+        if (!response.ok) throw new Error("Unable to load the painting vault");
+        return response.json();
+      })
+      .then(data => {
+        paintings = data;
+        renderGallery();
+      })
+      .catch(() => {
+        count.textContent = "Unable to load paintings";
+        empty.textContent = "The painting vault could not be loaded.";
+        empty.style.display = "block";
+      });
+
     search.addEventListener("input", filterCards);
     document.getElementById("mobile-search").addEventListener("click", () => {
       search.scrollIntoView({ behavior: "smooth", block: "center" });
       window.setTimeout(() => search.focus(), 250);
     });
-    document.querySelectorAll(".open").forEach(button =>
-      button.addEventListener("click", () => openPainting(button.dataset.painting))
-    );
+    gallery.addEventListener("click", event => {
+      const button = event.target.closest(".open");
+      if (button) openPainting(button.dataset.painting);
+    });
     document.getElementById("close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.close();
