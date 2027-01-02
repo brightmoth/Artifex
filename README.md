@@ -3,7 +3,8 @@
 Artifex is an application for searching existing paintings and viewing
 information about them. The information will be presented in a dropdown-style
 interface.
-
+## AI Use
+AI Was used for the html css and js alongside the help of other friends
 ## Important information about a painting
 
 To identify and understand a painting, look at who created it, what it is
